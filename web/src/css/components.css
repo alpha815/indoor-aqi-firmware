@@ -1,0 +1,461 @@
+/* Reusable pieces: cards, grids, pills, badges, buttons, meters, lists, forms, toast, dialog. */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.card > h2 {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.big {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.note.err {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.note.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* status pills in the page header */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 99px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill .ic {
+  width: 16px;
+  height: 16px;
+}
+
+.pill.ok .ic {
+  color: var(--ok);
+}
+
+.pill.warn .ic {
+  color: var(--warn);
+}
+
+.pill.err .ic {
+  color: var(--err);
+}
+
+/* badge = icon + label, never color alone */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px 2px 7px;
+  border-radius: 99px;
+  background: var(--info-bg);
+  white-space: nowrap;
+}
+
+.badge .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.badge.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge.err {
+  background: var(--err-bg);
+  color: var(--err);
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.danger {
+  color: var(--err);
+}
+
+.btn.sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.btn.primary.danger-bg {
+  background: var(--err);
+  border-color: var(--err);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn .ic {
+  width: 18px;
+  height: 18px;
+}
+
+/* meter: fill carries severity, track is a light step of the same hue */
+.meter {
+  margin: 8px 0;
+}
+
+.meter .mt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.meter .mt span:last-child {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter i {
+  --fill: var(--meter);
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--fill) 18%, transparent);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.meter i b {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--fill);
+  transition: width 0.3s;
+}
+
+.meter.warn i {
+  --fill: var(--warn);
+}
+
+.meter.err i {
+  --fill: var(--err);
+}
+
+/* key/value list */
+dl.kv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+
+dl.kv dt {
+  color: var(--muted);
+}
+
+dl.kv dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* stat tile: label, value, unit */
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.tile .k {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tile .v {
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile .v small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+/* forms */
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 8px 16px 16px;
+  margin: 0;
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.field {
+  margin-top: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field .hint,
+.field .msg {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.field .msg {
+  font-weight: 600;
+}
+
+.field .msg.err {
+  color: var(--err);
+}
+
+.field .msg.warn {
+  color: var(--warn);
+}
+
+.inp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.inp span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.inp input[type="number"] {
+  flex: 0 1 10em;
+  min-width: 0;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--err);
+}
+
+select.changed,
+input.changed {
+  border-color: var(--meter);
+}
+
+/* banner */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--info-bg);
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.banner.warn {
+  background: var(--warn-bg);
+}
+
+.banner.err {
+  background: var(--err-bg);
+}
+
+.banner.ok {
+  background: var(--ok-bg);
+}
+
+.banner.ok > .ic {
+  color: var(--ok);
+}
+
+.banner > .ic {
+  color: var(--meter);
+}
+
+.banner.warn > .ic {
+  color: var(--warn);
+}
+
+.banner.err > .ic {
+  color: var(--err);
+}
+
+.banner p {
+  margin: 0;
+  flex: 1 1 260px;
+}
+
+/* toast + dialog */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  max-width: calc(100% - 32px);
+  z-index: 10;
+}
+
+.toast.on {
+  opacity: 1;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 20px;
+  max-width: min(440px, calc(100% - 32px));
+}
+
+dialog::backdrop {
+  background: #00000066;
+}
+
+dialog p {
+  margin: 0 0 16px;
+}
+
+dialog .actions {
+  justify-content: flex-end;
+  margin: 0;
+}

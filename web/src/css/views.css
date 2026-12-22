@@ -1,0 +1,585 @@
+/* View-specific layout. */
+
+/* overview: AQI tile + readings */
+.hero {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.aqi {
+  --c: var(--panel);
+  --fg: var(--ink);
+  background: var(--c);
+  color: var(--fg);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 250px;
+}
+
+.aqi .lab {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.aqi .v {
+  font-size: clamp(64px, 10vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.aqi .v small {
+  font-size: 20px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.aqi .cat {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.aqi .sub {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.aqi .fine {
+  margin-top: auto;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.aqi.empty .v {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.tiles {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+}
+
+/* overview, indoor: CO2 / PM2.5 / IAQ cards and six tiles */
+.hero3 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hero3 .aqi {
+  min-height: 210px;
+  padding: 16px 18px;
+}
+
+.hero3 .aqi .v {
+  font-size: clamp(44px, 6vw, 72px);
+}
+
+.hero3 .aqi .cat {
+  font-size: 19px;
+}
+
+@media (max-width: 900px) {
+  .hero3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tiles3 {
+  margin-top: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .tiles3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .tiles3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* measurement cycle steps */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 13px;
+}
+
+.steps li i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--meter) 18%, transparent);
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.steps li i b {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.4s linear;
+}
+
+.steps li.done i b {
+  width: 100%;
+  background: var(--meter);
+}
+
+.steps li.cur {
+  font-weight: 700;
+}
+
+.steps li.skip {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+@media (max-width: 600px) {
+  .steps {
+    font-size: 11px;
+  }
+}
+
+.steps.steps4 {
+  grid-template-columns: 1fr 2fr 2fr 1fr;
+}
+
+.steps.steps3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* sensors: card heading with a badge */
+.hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.hd h2 {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* CO2 calibration */
+.cal-how {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.cal-pct {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter.cal-meter {
+  margin-top: 12px;
+}
+
+.meter.cal-meter i {
+  height: 14px;
+  border-radius: 7px;
+}
+
+.meter.cal-meter i b {
+  border-radius: 7px;
+  background: var(--accent);
+  transition: width 0.4s linear;
+}
+
+.meter.cal-meter.ok i b {
+  background: var(--ok);
+}
+
+.big.ok-t {
+  color: var(--ok);
+}
+
+.cal-live {
+  display: grid;
+  gap: 12px;
+}
+
+.cal-co2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cal-co2 .k {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cal-co2 .v {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-co2 .v small {
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 6px;
+  color: var(--muted);
+}
+
+.cal-co2 .sw {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  align-self: center;
+}
+
+svg.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+svg.chart polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+svg.chart circle {
+  fill: var(--accent);
+}
+
+svg.chart .ax {
+  stroke: var(--line);
+}
+
+svg.chart .win {
+  fill: var(--info-bg);
+}
+
+svg.chart text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+svg.chart text.wl {
+  font-size: 11px;
+}
+
+/* logs */
+.logs {
+  font: 13px/1.5 var(--mono);
+  background: #081430;
+  color: #d6def5;
+  border-radius: var(--radius);
+  padding: 12px;
+  height: min(64vh, 620px);
+  overflow: auto;
+}
+
+.logs div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.logs .W {
+  color: #ffc35a;
+}
+
+.logs .E {
+  color: #ff8080;
+}
+
+.logs .D {
+  color: #8f9cc0;
+}
+
+.logs .sep {
+  color: #7d97ec;
+  font-style: italic;
+}
+
+.logs[data-min="I"] .D,
+.logs[data-min="W"] .D,
+.logs[data-min="W"] .I,
+.logs[data-min="E"] .D,
+.logs[data-min="E"] .I,
+.logs[data-min="E"] .W {
+  display: none;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.seg button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* settings */
+form.cfg {
+  display: grid;
+  gap: 14px;
+}
+
+.cfg-group h2 {
+  margin-bottom: 4px;
+}
+
+/* Fields in as many columns as fit; long groups scroll inside their card. */
+.cfg-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  column-gap: 24px;
+  max-height: min(440px, 62vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -6px;
+  padding: 0 6px 4px;
+}
+
+.cfg-body .field {
+  margin: 10px 0 0;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid; /* label, input, hint, message line up across a row */
+  align-content: start;
+}
+
+.cfg-body .hint:empty,
+.cfg-body .msg:empty {
+  margin: 0;
+}
+
+.cfg-calc:not(:empty) {
+  margin-top: 14px;
+}
+
+.cfg-calc .banner,
+.cfg-calc .note {
+  margin: 0;
+}
+
+.cfg-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.cfg-bar .actions {
+  margin: 0;
+  align-items: center;
+}
+
+/* firmware */
+.drop {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.drop.over {
+  border-color: var(--meter);
+  background: var(--info-bg);
+}
+
+.drop input {
+  max-width: 100%;
+}
+
+/* network */
+.nets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.nets li + li {
+  border-top: 1px solid var(--line);
+}
+
+.nets li.open {
+  background: var(--bg);
+}
+
+.net {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.net:hover {
+  background: color-mix(in srgb, var(--meter) 6%, transparent);
+}
+
+.net .name {
+  flex: 1 1 160px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.net .sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 96px;
+}
+
+.net .sec .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.net .sig {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  min-width: 190px;
+}
+
+.net .sig small {
+  color: var(--muted);
+}
+
+.net.other .name {
+  font-weight: 500;
+}
+
+.bars {
+  width: 20px;
+  height: 14px;
+  fill: var(--ink);
+}
+
+.bars .off {
+  fill: var(--line);
+}
+
+.nets li.na .net {
+  cursor: not-allowed;
+  color: var(--muted);
+}
+
+.na-why {
+  margin: -6px 14px 10px;
+}
+
+form.join {
+  padding: 2px 14px 14px;
+  max-width: 460px;
+}
+
+form.join .field:first-child {
+  margin-top: 0;
+}
+
+/* Network: hotspot settings under the hotspot state */
+.apcfg form {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.apcfg h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.apcfg .actions {
+  align-items: center;
+}
+
+.apcfg .actions .note {
+  margin: 0;
+}
+
+/* Sensors: BME680 temperature offset */
+.toff form {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.toff .note {
+  margin: 6px 0 0;
+}

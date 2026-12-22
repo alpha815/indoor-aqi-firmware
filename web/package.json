@@ -1,0 +1,16 @@
+{
+  "name": "aqi-web-ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Web interface of the indoor AQI node, built into one gzipped page for the firmware",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "mock": "node tools/dev.mjs --mock",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/build.mjs && node tools/dev.mjs --dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

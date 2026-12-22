@@ -1,0 +1,124 @@
+/* Tokens and element defaults. Light and dark follow the OS setting. */
+:root {
+  --bg: #f4f5f8;
+  --panel: #fff;
+  --ink: #0b1f4b;
+  --muted: #56617f;
+  --line: #dfe3ee;
+  --side: #0b1f4b;
+  --side-ink: #e8ecf7;
+  --accent: #e0115f;
+  --meter: #2f4fb3;
+  --ok: #12804a;
+  --warn: #a75f00;
+  --err: #c42424;
+  --ok-bg: #12804a1a;
+  --warn-bg: #e08a0024;
+  --err-bg: #d92b2b1c;
+  --info-bg: #2f4fb31a;
+  --radius: 10px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #070f26;
+    --panel: #0e1c44;
+    --ink: #e8ecf7;
+    --muted: #9aa6c8;
+    --line: #22336a;
+    --side: #050b1d;
+    --meter: #7d97ec;
+    --ok: #3ccf7f;
+    --warn: #ffb84d;
+    --err: #ff7272;
+    --ok-bg: #3ccf7f1f;
+    --warn-bg: #ffb84d1f;
+    --err-bg: #ff72721f;
+    --info-bg: #7d97ec24;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+td.r,
+th.r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
